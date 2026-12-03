@@ -48,7 +48,7 @@ footer{padding:48px 6vw;background:var(--blue);color:var(--cream);display:flex;j
 .hero-cta{display:inline-flex;align-items:center;gap:32px;margin-top:27px;border:1px solid rgba(255,251,236,.82);padding:17px 24px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
 .hero-cta:hover{background:var(--cream);color:var(--blue)}.hero-cta span{font-size:20px;line-height:0}
 .candle{height:min(88vh,900px);transform:scale(1.13);transform-origin:center}
-.candle:before{content:"";position:absolute;left:13%;right:13%;bottom:14%;height:13%;background:rgba(8,16,30,.28);filter:blur(33px);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
+.candle:before{content:"";position:absolute;left:16%;right:13%;bottom:13%;height:16%;background:rgba(8,16,30,.43);filter:blur(25px);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
 .candle iframe{position:relative;filter:none}
 .morph-sticky{display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:90px 7vw;overflow:hidden}
 .morph-art{position:relative;width:100%;height:min(67vh,550px);display:flex;align-items:center;justify-content:center}
@@ -59,6 +59,14 @@ footer{padding:48px 6vw;background:var(--blue);color:var(--cream);display:flex;j
 .story-end .art{min-height:420px;position:relative}.story-end .end-copy{max-width:640px}.story-end h2{font-size:clamp(46px,6.1vw,96px)}
 #pastry-flyer{z-index:9}
 @media(max-width:760px){.hero-cta{margin-top:18px;padding:14px 18px}.candle{height:50vh;transform:scale(1.08)}.morph-sticky{grid-template-columns:1fr;gap:12px;padding:90px 8vw 50px;align-content:center}.morph-art{height:36vh}.morph-art .morph-shape{width:72vw;height:34vh}.morph-text h2{font-size:clamp(29px,7vw,43px);margin-bottom:14px}.morph-text p{font-size:15px;line-height:1.65}.morph-text .kicker{margin-bottom:12px}.story-end{grid-template-columns:1fr;gap:10px;padding:100px 8vw;text-align:left}.story-end .art{min-height:270px}.chapter-two{padding-top:90px}.chapter-two .art{min-height:280px}}
+/* The Portugal copy and the pastel copy occupy exactly the same place. */
+.morph-text{position:relative;display:grid;align-items:center}
+.morph-copy{grid-area:1/1;transition:none;will-change:opacity}
+.morph-copy-pastry{opacity:0;visibility:hidden}
+#pastry-flyer .line{fill:none!important;stroke:#c9964b!important;stroke-linecap:round;stroke-linejoin:round}
+#pastry-flyer .line path{fill:none!important;stroke:#c9964b!important}
+#pastry-flyer clipPath path{fill:none!important}
+@media(max-width:760px){.morph-text{min-height:290px}.morph-copy{align-self:center}}
 </style></head>
 <body>
 <header><nav><a href="https://notanata.com/products/vela-not-a-nata?variant=58467706863951" target="_blank" rel="noopener">Shop</a></nav><a href="#top" class="brand">NOT A NATA</a><nav><a href="#story">About</a><button type="button" data-dialog="faq">FAQs</button><button type="button" data-dialog="cart">Cart</button><button type="button" id="lang">PT</button></nav></header>
@@ -67,8 +75,8 @@ footer{padding:48px 6vw;background:var(--blue);color:var(--cream);display:flex;j
 import * as T from &#x27;three&#x27;;import {OrbitControls} from &#x27;three/addons/controls/OrbitControls.js&#x27;;
 const scene=new T.Scene();scene.background=null;const camera=new T.PerspectiveCamera(29,innerWidth/innerHeight,.1,100);camera.position.set(0,7.4,3.15);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.getElementById(&#x27;scene&#x27;).append(renderer.domElement);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,.35,0);orbit.enableDamping=true;orbit.enableRotate=false;orbit.enableZoom=false;orbit.enablePan=false;orbit.minDistance=4;orbit.maxDistance=14;orbit.maxPolarAngle=1.5;
-scene.add(new T.HemisphereLight(&#x27;#fff8eb&#x27;,&#x27;#ad8868&#x27;,1.45));const key=new T.DirectionalLight(&#x27;#fff2d9&#x27;,2.8);key.position.set(-3.5,8,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.0002;scene.add(key);const fill=new T.DirectionalLight(&#x27;#ffffff&#x27;,1.25);fill.position.set(4,5,-3);scene.add(fill);
-const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:&#x27;#f5f0e8&#x27;,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.205;floor.receiveShadow=true;floor.material=new T.ShadowMaterial({opacity:.28,color:0x100b06});floor.visible=true;scene.add(floor);
+scene.add(new T.HemisphereLight(&#x27;#fff8eb&#x27;,&#x27;#ad8868&#x27;,1.45));const key=new T.DirectionalLight(&#x27;#fff2d9&#x27;,2.8);key.position.set(-3.5,8,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.0002;key.shadow.radius=4;scene.add(key);const fill=new T.DirectionalLight(&#x27;#ffffff&#x27;,1.25);fill.position.set(4,5,-3);scene.add(fill);
+const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:&#x27;#f5f0e8&#x27;,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.205;floor.receiveShadow=true;floor.material=new T.ShadowMaterial({opacity:.56,color:0x100b06});floor.visible=true;scene.add(floor);
 const fract=x=&gt;x-Math.floor(x),rand=x=&gt;fract(Math.sin(x*127.1+78.233)*43758.5453);function noise(x,y){let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);let a=rand(i*113+j*271),b=rand((i+1)*113+j*271),c=rand(i*113+(j+1)*271),d=rand((i+1)*113+(j+1)*271);return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v}function smooth(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 const N=256;function irr(a){return 1+.024*Math.sin(5*a+.35)+.021*Math.sin(7*a+.5)+.013*Math.sin(11*a+1.4)+.008*Math.sin(17*a+2.2)+.004*Math.sin(37*a+.7)}
 // Shell wall is tapered outward and textured with narrow horizontal baked laminae.
@@ -641,8 +649,7 @@ let scrollAngle=0;addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data?.type===
 <path stroke-width="4" d="M472 479 C453 497 455 532 447 551"/>
 <path stroke-width="3.8" d="M570 462 C553 481 552 512 536 532"/>
 <path stroke-width="3.5" d="M647 451 C632 466 630 487 616 501"/>
-</g></g></svg></div></div><div class="text morph-text"><div class="kicker">01 / Portugal</div><h2>In Portugal, beauty is in the streets, along the coast and at the table.</h2><p>Among the flavours of our cuisine is a pastry many travel far to taste. For those who call Portugal home, it still tastes as good as the first time.</p></div></div></section>
-<section class="chapter chapter-two"><div class="art morph-destination" id="pastry-destination"></div><div class="text reveal"><div class="kicker">02 / Pastel de nata</div><h2>Still warm, the flaky pastry crackles at the first bite.</h2><p>Beneath the burnished golden top, the custard is sweet and soft, holding the warmth of the oven. A fleeting pleasure you want to experience again and again.</p></div></section>
+</g></g></svg></div></div><div class="text morph-text"><div class="morph-copy morph-copy-portugal"><div class="kicker">01 / Portugal</div><h2>In Portugal, beauty is in the streets, along the coast and at the table.</h2><p>Among the flavours of our cuisine is a pastry many travel far to taste. For those who call Portugal home, it still tastes as good as the first time.</p></div><div class="morph-copy morph-copy-pastry"><div class="kicker">02 / Pastel de nata</div><h2>Still warm, the flaky pastry crackles at the first bite.</h2><p>Beneath the burnished golden top, the custard is sweet and soft, holding the warmth of the oven. A fleeting pleasure you want to experience again and again.</p></div></div></div></section>
 <section class="story-end"><div class="art brown-destination" id="brown-destination"></div><div class="end-copy"><div class="eyebrow">Handmade in Portugal</div><h2>From pastry<br>to candle.</h2><p>NOT A NATA began with a wish to hold on to the feeling of a pastel de nata fresh from the oven. We reimagined the pastry as a scented candle, handmade in Portugal. Light the wick and bring the memory home.</p><a class="shoplink" href="https://notanata.com/products/vela-not-a-nata?variant=58467706863951" target="_blank" rel="noopener">Discover the candle</a></div></section>
 </main><footer><strong>NOT A NATA</strong><a href="#top">Back to top ↑</a><button type="button" data-dialog="faq" style="border:0;background:none;color:inherit">FAQs</button></footer>
 <div class="dialog-backdrop" id="faq"><div class="dialog"><h3>FAQs</h3><p><strong>What is NOT A NATA?</strong></p><p>A scented candle inspired by the pastel de nata and handmade in Portugal.</p><button type="button" class="close">Close</button></div></div>
@@ -709,10 +716,14 @@ const innerPaths=pastryPaths.slice(1);
 innerPaths.forEach(path=>{const len=path.getTotalLength();path.style.strokeDasharray=`${len} ${len}`;path.style.strokeDashoffset=String(len);path.dataset.length=String(len)});
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=t=>t*t*(3-2*t);
-const flyer=document.createElement('div');flyer.id='pastry-flyer';
+const flyer=document.createElement('div');flyer.id='pastry-flyer';flyer.className='pastry-icon';
 flyer.innerHTML=document.getElementById('morph-pastry').innerHTML;
+flyer.querySelectorAll('.line').forEach(g=>{g.setAttribute('fill','none');g.setAttribute('stroke','#c9964b')});
+flyer.querySelectorAll('clipPath path').forEach(path=>path.setAttribute('fill','none'));
+flyer.querySelectorAll('[id]').forEach(el=>{el.id='flyer-'+el.id});
+flyer.querySelectorAll('[clip-path]').forEach(el=>el.setAttribute('clip-path',el.getAttribute('clip-path').replace('#inside-pastel','#flyer-inside-pastel')));
 // The flying drawing has all its strokes visible, even while the original is being drawn.
-flyer.querySelectorAll('path').forEach(path=>{path.style.strokeDasharray='none';path.style.strokeDashoffset='0'});
+flyer.querySelectorAll('.line path').forEach(path=>{path.style.fill='none';path.style.stroke='#c9964b';path.style.strokeDasharray='none';path.style.strokeDashoffset='0'});
 document.body.appendChild(flyer);
 function updateScrollArt(){
  const h=innerHeight;
@@ -733,31 +744,32 @@ function updateScrollArt(){
  pastry.style.opacity='1';
  pastryPaths[0].style.opacity='0';
  innerPaths.forEach((path,i)=>{const reveal=ease(clamp((morph-.42)*2.1-i*.012));path.style.strokeDashoffset=String(Number(path.dataset.length)*(1-reveal))});
- const first=document.getElementById('pastry-destination').getBoundingClientRect();
  const second=document.getElementById('brown-destination').getBoundingClientRect();
  const art=document.querySelector('.morph-art').getBoundingClientRect();
- // The drawing moves from the morph position into the white chapter,
- // remains beside the sensory copy, then travels into the brown chapter.
+ // The same golden illustration travels straight into the brown section.
  const stageEnd=box.bottom;
- const toWhite=ease(clamp((h*.90-stageEnd)/(h*.88)));
- const toBrown=ease(clamp((h*.85-first.bottom)/(Math.max(h*.7,second.height*.85))));
- const inTravel=stageEnd<h*.9;
- const visible=inTravel && second.bottom>0 && second.top<h*2.2;
+ const travel=ease(clamp((h*.94-stageEnd)/(h*.95)));
+ const visible=stageEnd<h*.94 && second.bottom>0 && second.top<h*1.6;
  flyer.style.display=visible?'flex':'none';
  if(visible){
   const size=Math.min(innerWidth*(innerWidth<760?.72:.35),420);
   const x0=art.left+art.width/2,y0=art.top+art.height/2;
-  const x1=first.left+first.width/2,y1=first.top+first.height/2;
   const x2=second.left+second.width/2,y2=second.top+second.height/2;
-  const xA=x0+(x1-x0)*toWhite,yA=y0+(y1-y0)*toWhite;
-  const x=xA+(x2-xA)*toBrown,y=yA+(y2-yA)*toBrown;
+  const x=x0+(x2-x0)*travel,y=y0+(y2-y0)*travel;
   flyer.style.width=size+'px';flyer.style.height=size+'px';
   flyer.style.left=(x-size/2)+'px';flyer.style.top=(y-size/2)+'px';
-  flyer.style.opacity=String(Math.min(1,toWhite*7));
-  flyer.style.transform='scale('+(1-.08*toBrown)+')';
+  flyer.style.opacity=String(Math.min(1,travel*9));
+  flyer.style.transform='scale('+(1-.08*travel)+')';
  }
- organic.style.opacity=String(handoff*(1-toWhite));
- pastry.style.opacity=String(1-toWhite);
+ organic.style.opacity=String(handoff*(1-travel));
+ pastry.style.opacity=String(1-travel);
+ const portugalCopy=document.querySelector('.morph-copy-portugal');
+ const pastryCopy=document.querySelector('.morph-copy-pastry');
+ const copyChange=ease(clamp((progress-.25)/.45));
+ portugalCopy.style.opacity=String(1-copyChange);
+ pastryCopy.style.opacity=String(copyChange);
+ portugalCopy.style.visibility=copyChange>.995?'hidden':'visible';
+ pastryCopy.style.visibility=copyChange<.005?'hidden':'visible';
 }
 addEventListener('scroll',updateScrollArt,{passive:true});addEventListener('resize',updateScrollArt);updateScrollArt();
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
