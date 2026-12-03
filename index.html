@@ -33,20 +33,23 @@ footer{padding:48px 6vw;background:var(--blue);color:var(--cream);display:flex;j
 .morph-shape{position:absolute;width:min(36vw,410px);height:min(65vh,490px);display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
 .morph-shape svg{width:100%;height:100%;object-fit:contain;overflow:visible}
 #morph-pastry{opacity:0}
+#morph-organic{opacity:0;pointer-events:none}
+#morph-organic svg{overflow:visible}
+#morph-pastry .line path{transition:none}
 #morph-map{opacity:1}
 .morph-placeholder{min-height:320px}
-.chapter-two .morph-destination{order:0}
+.chapter .morph-destination{order:0}
 .chapter-two .text{order:1}
 #pastry-flyer{position:fixed;z-index:8;pointer-events:none;display:none;align-items:center;justify-content:center;transform-origin:center}
 #pastry-flyer svg{width:100%;height:100%;overflow:visible}
-@media(max-width:760px){.morph-stage{height:210vh}.morph-shape{width:75vw;height:52vh}.morph-placeholder{min-height:0;display:none}.chapter-two .morph-destination{min-height:250px;order:0}.chapter-two .text{order:1}}
+@media(max-width:760px){.morph-stage{height:210vh}.morph-shape{width:75vw;height:52vh}.morph-placeholder{min-height:0;display:none}.chapter .morph-destination{min-height:250px;order:0}.chapter-two .text{order:1}}
 </style></head>
 <body>
 <header><nav><a href="https://notanata.com/products/vela-not-a-nata?variant=58467706863951" target="_blank" rel="noopener">Shop</a></nav><a href="#top" class="brand">NOT A NATA</a><nav><a href="#story">About</a><button type="button" data-dialog="faq">FAQs</button><button type="button" data-dialog="cart">Cart</button><button type="button" id="lang">PT</button></nav></header>
 <main id="top">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">Handmade in Portugal</div><h1><span>NOT A</span><span>NATA</span></h1><p class="sub">An ode to pastel de nata</p><p class="intro">Portugal’s most iconic pastry, reimagined as a scented candle.</p></div><div class="candle"><iframe srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;V103 — Massa ligeiramente menos saturada&lt;/title&gt;&lt;style&gt;html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:13px system-ui;color:#584333}#scene{width:100%;height:100%;touch-action:none}aside{position:fixed;top:20px;left:22px;z-index:2;pointer-events:none}h1{font-size:16px;margin:0 0 5px}p{margin:0;opacity:.7}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=&quot;scene&quot;&gt;&lt;/div&gt;&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js&quot;,&quot;three/addons/&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/&quot;}}&lt;/script&gt;&lt;script type=&quot;module&quot;&gt;
 import * as T from &#x27;three&#x27;;import {OrbitControls} from &#x27;three/addons/controls/OrbitControls.js&#x27;;
-const scene=new T.Scene();scene.background=null;const camera=new T.PerspectiveCamera(33,innerWidth/innerHeight,.1,100);camera.position.set(0,8.0,.02);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.getElementById(&#x27;scene&#x27;).append(renderer.domElement);
+const scene=new T.Scene();scene.background=null;const camera=new T.PerspectiveCamera(33,innerWidth/innerHeight,.1,100);camera.position.set(0,7.4,3.15);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.getElementById(&#x27;scene&#x27;).append(renderer.domElement);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,.35,0);orbit.enableDamping=true;orbit.enableRotate=false;orbit.enableZoom=false;orbit.enablePan=false;orbit.minDistance=4;orbit.maxDistance=14;orbit.maxPolarAngle=1.5;
 scene.add(new T.HemisphereLight(&#x27;#fff8eb&#x27;,&#x27;#ad8868&#x27;,1.45));const key=new T.DirectionalLight(&#x27;#fff2d9&#x27;,2.8);key.position.set(-3.5,8,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.0002;scene.add(key);const fill=new T.DirectionalLight(&#x27;#ffffff&#x27;,1.25);fill.position.set(4,5,-3);scene.add(fill);
 const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:&#x27;#f5f0e8&#x27;,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.205;floor.receiveShadow=true;floor.visible=false;scene.add(floor);
@@ -597,7 +600,7 @@ const flameClock=new T.Clock();
 let scrollAngle=0;addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data?.type===&#x27;nata-scroll&#x27;)scrollAngle=e.data.angle});function render(){requestAnimationFrame(render);const t=flameClock.getElapsedTime();flameRoot.rotation.z=.045*Math.sin(t*5.2)+.022*Math.sin(t*9.1);flameRoot.rotation.x=.032*Math.sin(t*4.4);outerFlame.scale.set(1+.045*Math.sin(t*11),1+.055*Math.sin(t*7.7),1+.045*Math.sin(t*11));middleFlame.scale.y=1+.045*Math.sin(t*8.9+1);innerFlame.scale.y=1+.025*Math.sin(t*10.4+2);coreFlame.scale.y=1+.035*Math.sin(t*12.1);flameLight.intensity=.65+.11*Math.sin(t*8.1);scene.rotation.y=scrollAngle;orbit.update();renderer.render(scene,camera)}render();addEventListener(&#x27;resize&#x27;,()=&gt;{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " title="NOT A NATA candle — animated 3D top view" loading="eager"></iframe></div><div class="scroll-note">Scroll to discover ↓</div></section>
-<section class="morph-stage" id="morph-stage"><div class="morph-sticky"><div id="morph-map" class="morph-shape"><svg id="mapa" viewBox="0 0 1199 1312" xmlns="http://www.w3.org/2000/svg" aria-label="Contorno de Portugal e ilhas"><g id="contornos" fill="#b98947"></g></svg></div><div id="morph-pastry" class="morph-shape pastry-icon"><svg viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel de nata desenhado em linhas douradas"><defs><clipPath id="inside-pastel"><path d="M94 290 C85 263 116 214 158 198 C195 151 268 138 330 130 C384 119 408 110 453 119 C503 132 539 112 586 129 C660 138 719 163 757 204 C789 224 809 258 797 296 C781 343 749 369 718 389 C683 436 657 488 620 529 C575 576 506 590 453 591 C392 590 321 578 276 546 C237 515 217 454 184 408 C153 380 107 342 94 290 Z"/></clipPath></defs><g class="line">
+<section class="morph-stage" id="morph-stage"><div class="morph-sticky"><div id="morph-map" class="morph-shape"><svg id="mapa" viewBox="0 0 1199 1312" xmlns="http://www.w3.org/2000/svg" aria-label="Contorno de Portugal e ilhas"><g id="contornos" fill="#b98947"></g></svg></div><div id="morph-organic" class="morph-shape"><svg viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg"><path id="organic-outline" fill="none" stroke="#b98947" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="morph-pastry" class="morph-shape pastry-icon"><svg viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel de nata desenhado em linhas douradas"><defs><clipPath id="inside-pastel"><path d="M94 290 C85 263 116 214 158 198 C195 151 268 138 330 130 C384 119 408 110 453 119 C503 132 539 112 586 129 C660 138 719 163 757 204 C789 224 809 258 797 296 C781 343 749 369 718 389 C683 436 657 488 620 529 C575 576 506 590 453 591 C392 590 321 578 276 546 C237 515 217 454 184 408 C153 380 107 342 94 290 Z"/></clipPath></defs><g class="line">
 <!-- outer rim and tapered shell -->
 <path stroke-width="5.6" d="M94 290 C85 263 116 214 158 198 C195 151 268 138 330 130 C384 119 408 110 453 119 C503 132 539 112 586 129 C660 138 719 163 757 204 C789 224 809 258 797 296 C781 343 749 369 718 389 C683 436 657 488 620 529 C575 576 506 590 453 591 C392 590 321 578 276 546 C237 515 217 454 184 408 C153 380 107 342 94 290 Z"/>
 <g clip-path="url(#inside-pastel)">
@@ -622,8 +625,8 @@ let scrollAngle=0;addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data?.type===
 <path stroke-width="4" d="M472 479 C453 497 455 532 447 551"/>
 <path stroke-width="3.8" d="M570 462 C553 481 552 512 536 532"/>
 <path stroke-width="3.5" d="M647 451 C632 466 630 487 616 501"/>
-</g></g></svg></div></div></section><section class="chapter" id="story"><div class="art morph-placeholder"></div><div class="text reveal"><div class="kicker">01 / Portugal</div><h2>In Portugal, beauty is in the streets, along the coast and at the table.</h2><p>Among the flavours of our cuisine is a pastry many travel far to taste. For those who call Portugal home, it still tastes as good as the first time.</p></div></section>
-<section class="chapter chapter-two"><div class="text reveal"><div class="kicker">02 / Pastel de nata</div><h2>Still warm, the flaky pastry crackles at the first bite.</h2><p>Beneath the burnished golden top, the custard is sweet and soft, holding the warmth of the oven. A fleeting pleasure you want to experience again and again.</p></div><div class="art morph-destination" id="pastry-destination"></div></section>
+</g></g></svg></div></div></section><section class="chapter" id="story"><div class="art morph-destination" id="pastry-destination"></div><div class="text reveal"><div class="kicker">01 / Portugal</div><h2>In Portugal, beauty is in the streets, along the coast and at the table.</h2><p>Among the flavours of our cuisine is a pastry many travel far to taste. For those who call Portugal home, it still tastes as good as the first time.</p></div></section>
+<section class="chapter chapter-two"><div class="text reveal"><div class="kicker">02 / Pastel de nata</div><h2>Still warm, the flaky pastry crackles at the first bite.</h2><p>Beneath the burnished golden top, the custard is sweet and soft, holding the warmth of the oven. A fleeting pleasure you want to experience again and again.</p></div></section>
 <section class="story-end"><div class="eyebrow">Handmade in Portugal</div><h2>From pastry<br>to candle.</h2><p>NOT A NATA began with a wish to hold on to the feeling of a pastel de nata fresh from the oven. We reimagined the pastry as a scented candle, handmade in Portugal. Light the wick and bring the memory home.</p><a class="shoplink" href="https://notanata.com/products/vela-not-a-nata?variant=58467706863951" target="_blank" rel="noopener">Discover the candle</a></section>
 </main><footer><strong>NOT A NATA</strong><a href="#top">Back to top ↑</a><button type="button" data-dialog="faq" style="border:0;background:none;color:inherit">FAQs</button></footer>
 <div class="dialog-backdrop" id="faq"><div class="dialog"><h3>FAQs</h3><p><strong>What is NOT A NATA?</strong></p><p>A scented candle inspired by the pastel de nata and handmade in Portugal.</p><button type="button" class="close">Close</button></div></div>
@@ -662,39 +665,78 @@ shapes.forEach((d,index)=>{
 document.querySelectorAll('[data-dialog]').forEach(el=>el.addEventListener('click',()=>document.getElementById(el.dataset.dialog).classList.add('open')));
 document.querySelectorAll('.close,.dialog-backdrop').forEach(el=>el.addEventListener('click',e=>{if(e.target===el||e.target.classList.contains('close'))el.closest('.dialog-backdrop').classList.remove('open')}));
 const candleFrame=document.querySelector('.candle iframe');
+// The outline is one continuous SVG path whose geometry is interpolated
+// between the actual Portugal contour and the actual pastel contour.
+const morphSVG=document.querySelector('#morph-organic svg');
+const morphPath=document.getElementById('organic-outline');
+const sourceGuide=document.createElementNS('http://www.w3.org/2000/svg','path');
+sourceGuide.setAttribute('d',shapes[shapes.length-1]);morphSVG.appendChild(sourceGuide);
+const targetGuide=document.createElementNS('http://www.w3.org/2000/svg','path');
+const pastryPaths=[...document.querySelectorAll('#morph-pastry .line path')];
+targetGuide.setAttribute('d',pastryPaths[0].getAttribute('d'));morphSVG.appendChild(targetGuide);
+function sampled(path,count){const length=path.getTotalLength();return Array.from({length:count},(_,i)=>{const pt=path.getPointAtLength(i*length/count);return [pt.x,pt.y]})}
+const portugalPoints=sampled(sourceGuide,180),pastryPoints=sampled(targetGuide,180);
+sourceGuide.remove();targetGuide.remove();
+const pBounds={minX:585,maxX:1063,minY:151,maxY:1217};
+// Portugal is drawn in a tall coordinate system. Normalize it into the
+// same viewBox as the pastry, keeping a recognisable portrait silhouette.
+const portugalMapped=portugalPoints.map(([x,y])=>[450+(x-824)*.78,325+(y-684)*.44]);
+// Align the cyclic start and direction of the sampled paths to avoid twisting.
+function alignPoints(from,to){let best=Infinity,chosen=to;
+ for(const reversed of [false,true]){const arr=reversed?[...to].reverse():to;
+ for(let offset=0;offset<arr.length;offset+=3){let error=0;
+ for(let i=0;i<arr.length;i+=6){const a=from[i],b=arr[(i+offset)%arr.length];error+=(a[0]-b[0])**2+(a[1]-b[1])**2}
+ if(error<best){best=error;chosen=arr.map((_,i)=>arr[(i+offset)%arr.length])}}}
+ return chosen}
+const alignedPastry=alignPoints(portugalMapped,pastryPoints);
+const innerPaths=pastryPaths.slice(1);
+innerPaths.forEach(path=>{const len=path.getTotalLength();path.style.strokeDasharray=`${len} ${len}`;path.style.strokeDashoffset=String(len);path.dataset.length=String(len)});
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=t=>t*t*(3-2*t);
+const flyer=document.createElement('div');flyer.id='pastry-flyer';
+flyer.innerHTML=document.getElementById('morph-pastry').innerHTML;
+// The flying drawing has all its strokes visible, even while the original is being drawn.
+flyer.querySelectorAll('path').forEach(path=>{path.style.strokeDasharray='none';path.style.strokeDashoffset='0'});
+document.body.appendChild(flyer);
 function updateScrollArt(){
  const h=innerHeight;
- // The candle is viewed from above; scroll drives its rotation rather than time.
  if(candleFrame.contentWindow)candleFrame.contentWindow.postMessage({type:'nata-scroll',angle:scrollY/Math.max(1,h)*1.5},'*');
  const stage=document.getElementById('morph-stage');
  const box=stage.getBoundingClientRect();
- const progress=Math.max(0,Math.min(1,-box.top/Math.max(1,box.height-h)));
- const smooth=t=>t*t*(3-2*t);
- const change=smooth(Math.max(0,Math.min(1,(progress-.12)/.65)));
- document.getElementById('morph-map').style.opacity=String(1-change);
- document.getElementById('morph-map').style.transform=`scale(${1-.12*change}) rotate(${-8*change}deg)`;
- document.getElementById('morph-pastry').style.opacity=String(change);
- document.getElementById('morph-pastry').style.transform=`scale(${.82+.18*change}) rotate(${9*(1-change)}deg)`;
- // Carry the SAME pastel illustration from the centre to the left-hand slot.
- const flyer=document.getElementById('pastry-flyer');
+ const progress=clamp(-box.top/Math.max(1,box.height-h));
+ const morph=ease(clamp((progress-.10)/.67));
+ // Actual geometric morph: the very same outline changes its coordinates.
+ const pts=portugalMapped.map((a,i)=>[a[0]+(alignedPastry[i][0]-a[0])*morph,a[1]+(alignedPastry[i][1]-a[1])*morph]);
+ morphPath.setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(2)).join(',')).join('L')+'Z');
+ const map=document.getElementById('morph-map'),pastry=document.getElementById('morph-pastry'),organic=document.getElementById('morph-organic');
+ // No map-to-pastry crossfade. The map hands off to the morph outline,
+ // then the pastry's inner engraving is drawn line by line.
+ const handoff=ease(clamp((progress-.015)/.08));
+ map.style.opacity=String(1-handoff);
+ organic.style.opacity=String(handoff);
+ pastry.style.opacity='1';
+ pastryPaths[0].style.opacity='0';
+ innerPaths.forEach((path,i)=>{const reveal=ease(clamp((morph-.42)*2.1-i*.012));path.style.strokeDashoffset=String(Number(path.dataset.length)*(1-reveal))});
  const destination=document.getElementById('pastry-destination').getBoundingClientRect();
- const stageEnd=box.bottom;
- const travel=smooth(Math.max(0,Math.min(1,(h*.72-stageEnd)/(h*.95))));
+ const travel=ease(clamp((h*.76-box.bottom)/(h*.95)));
  const visible=travel>0 && destination.bottom>0 && destination.top<h*1.6;
  flyer.style.display=visible?'flex':'none';
  if(visible){
-   const size=Math.min(innerWidth*.36,410),destSize=Math.min(destination.width*.8,410);
-   const cx=innerWidth/2,cy=h/2;
-   const tx=destination.left+destination.width/2,ty=destination.top+destination.height/2;
-   const w=size+(destSize-size)*travel;
-   flyer.style.width=w+'px';flyer.style.height=w+'px';
-   flyer.style.left=(cx+(tx-cx)*travel-w/2)+'px';
-   flyer.style.top=(cy+(ty-cy)*travel-w/2)+'px';
-   flyer.style.opacity=String(Math.min(1,travel*5));
+  const size=Math.min(innerWidth*(innerWidth<760?.75:.36),410),destSize=Math.min(destination.width*.8,410);
+  const cx=innerWidth/2,cy=h/2,tx=destination.left+destination.width/2,ty=destination.top+destination.height/2;
+  const w=size+(destSize-size)*travel;
+  flyer.style.width=w+'px';flyer.style.height=w+'px';
+  flyer.style.left=(cx+(tx-cx)*travel-w/2)+'px';
+  flyer.style.top=(cy+(ty-cy)*travel-w/2)+'px';
+  flyer.style.opacity=String(Math.min(1,travel*8));
  }
- document.getElementById('morph-pastry').style.opacity=String(change*(1-travel));
+ organic.style.opacity=String(handoff*(1-travel));
+ pastry.style.opacity=String(1-travel);
+ // Once arrived, leave the same drawing anchored in its chapter slot.
+ if(destination.top<h*.8 && travel>.98){
+  flyer.style.position='fixed';
+ }
 }
-const flyer=document.createElement('div');flyer.id='pastry-flyer';flyer.innerHTML=document.getElementById('morph-pastry').innerHTML;document.body.appendChild(flyer);
 addEventListener('scroll',updateScrollArt,{passive:true});addEventListener('resize',updateScrollArt);updateScrollArt();
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
 const en={lang:'PT',sub:'An ode to pastel de nata',intro:'Portugal’s most iconic pastry, reimagined as a scented candle.'};
